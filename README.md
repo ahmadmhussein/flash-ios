@@ -1,55 +1,47 @@
-![App Brewery Banner](Documentation/AppBreweryBanner.png)
+# ⚡️ Flash Chat – iOS Messaging App
 
-# Flash-Chat
+A messaging app for iOS, similar to WhatsApp, built with Swift, UIKit and Firebase. I built this app while following an iOS development course, to practice table views, custom cells and a cloud backend.
 
-## Our Goal
+> 🚧 **Work in progress:** sending messages to Firestore works; loading and listening for messages in real time is the next step.
 
-One of the most fundamental component of modern iOS apps is the Table View. Table Views are used everywhere from the Mail app to the Messages app. It’s a crucial part of every iOS developer’s tool belt. In this tutorial we’ll be getting to grips with Table Views, creating custom cells, and making our own cloud-based backend database. It’s going to be epic, so buckle up.
+## ✨ Features
+- User registration and login with Firebase Authentication
+- Sending messages that are saved to Cloud Firestore (sender + message body)
+- Chat screen built with `UITableView` and a custom message cell (`.xib`)
+- Animated typing effect on the welcome screen (CLTypingLabel)
+- Log out from the chat screen
 
-## What you will create
+## 🛠 Tech Stack
+- **Language:** Swift
+- **UI:** UIKit, Storyboards, Auto Layout, custom `UITableViewCell` (.xib)
+- **Navigation:** UINavigationController and segues
+- **Backend:** Firebase Authentication, Cloud Firestore
+- **Dependencies:** CocoaPods (CLTypingLabel), Swift Package Manager (Firebase)
 
-Flash Chat is an internet based messaging app similar to WhatsApp, the popular messaging app that was bought by Facebook for $22 billion. We will be using a service called Firebase Firestore as a backend database to store and retrieve our messages from the cloud. 
+## 📚 What I Practiced
+- `UITableView` data sources and delegates
+- Creating custom views with `.xib` files
+- Writing data to Firestore
+- Organizing constants in a `Constants` file with static properties
+- Navigation with a navigation controller and segues
 
-## What you will learn
-
-* How to integrate third party libraries in your app using Cocoapods and Swift Package Manager.
-* How to store data in the cloud using Firebase Firestore.
-* How to query and sort the Firebase database.
-* How to use Firebase for user authentication, registration and login.
-* How to work with UITableViews and how to set their data sources and delegates.
-* How to create custom views using .xib files to modify native design components.
-* How to embed View Controllers in a Navigation Controller and understand the navigation stack.
-* How to create a constants file and use static properties to store Strings and other constants.
-* Learn about Swift loops and create animations using loops.
-* Learn about the App Lifecycle and how to use viewWillAppear or viewWillDisappear.
-* How to create direct Segues for navigation.
-
-
-# Constants
+## 📁 Project Structure
 ```
-struct K {
-    static let cellIdentifier = "ReusableCell"
-    static let cellNibName = "MessageCell"
-    static let registerSegue = "RegisterToChat"
-    static let loginSegue = "LoginToChat"
-    
-    struct BrandColors {
-        static let purple = "BrandPurple"
-        static let lightPurple = "BrandLightPurple"
-        static let blue = "BrandBlue"
-        static let lighBlue = "BrandLightBlue"
-    }
-    
-    struct FStore {
-        static let collectionName = "messages"
-        static let senderField = "sender"
-        static let bodyField = "body"
-        static let dateField = "date"
-    }
-}
-
+Flash Chat iOS13/
+├── Controllers/   # Welcome, Login, Register, Chat
+├── Views/         # Main.storyboard, MessageCell (.swift + .xib)
+├── Constants.swift
+└── message.swift  # Message model
 ```
 
->This is a companion project to The App Brewery's Complete App Developement Bootcamp, check out the full course at [www.appbrewery.co](https://www.appbrewery.co/)
+## 🚀 Getting Started
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ahmadmhussein/flash-ios.git
+   ```
+2. Run `pod install`, then open `Flash Chat iOS13.xcworkspace` in Xcode.
+3. Add your own `GoogleService-Info.plist` from the Firebase console.
+4. Build and run on the Simulator.
 
-![End Banner](Documentation/readme-end-banner.png)
+## 👨‍💻 Author
+Ahmad Hussein – [LinkedIn](https://www.linkedin.com/in/ahmad-hussein-ios) · [GitHub](https://github.com/ahmadmhussein)
